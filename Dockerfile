@@ -13,6 +13,6 @@ ENV LOG_BACKUP_COUNT=3
 
 RUN pip install --no-cache-dir requests
 
-COPY main.py /app/main.py
+COPY main.py torrent_display_name.py /app/
 
 ENTRYPOINT ["python", "/app/main.py"]
