@@ -7,10 +7,13 @@ import logging.handlers
 import os
 import posixpath
 import re
+import sys
 import time
 import urllib.parse
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional, Tuple
+
+from torrent_display_name import correct_display_names
 
 try:
     import requests
@@ -722,6 +725,7 @@ def process_app(arr: ArrClient, qbit: QbitClient, dry_run: bool = False):
         fixed += 1
 
     LOGGER.info("Finished %s queue: checked=%s fixed=%s", arr.config.name, checked, fixed)
+    correct_display_names(sys.modules[__name__], arr, qbit, dry_run=dry_run)
 
 
 def run_once(config_path: str, dry_run: bool = False):
